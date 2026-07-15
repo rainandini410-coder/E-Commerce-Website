@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LUXE Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/main.css"/>
+  <link rel="stylesheet" href="css/components.css"/>
+  <link rel="stylesheet" href="css/responsive.css"/>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <nav id="topbar">
+    <div class="topbar-logo" onclick="router.go('home')">LUXE</div>
+    <div class="topbar-search">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-input" placeholder="Search products..." oninput="products.search(this.value)"/>
+    </div>
+    <div class="topbar-spacer"></div>
+    <div class="topbar-actions">
+      <button class="tb-btn" onclick="router.go('orders')" title="My Orders">📦<span class="badge" id="orders-badge" style="display:none"></span></button>
+      <button class="tb-btn" onclick="cart.open()" title="Cart">🛒<span class="badge" id="cart-badge">0</span></button>
+      <div id="user-area"></div>
+    </div>
+  </nav>
+
+  <!-- CART SIDEBAR -->
+  <div id="cart-overlay" onclick="cart.close()"></div>
+  <div id="cart-sidebar">
+    <div class="cart-header">
+      <span class="cart-title">Your Cart</span>
+      <button class="close-btn" onclick="cart.close()">✕</button>
+    </div>
+    <div id="cart-items-container"></div>
+    <div id="cart-footer"></div>
+  </div>
+
+  <!-- MODALS -->
+  <div id="modal-container"></div>
+
+  <!-- TOAST -->
+  <div id="toast"></div>
+
+  <!-- APP ROOT -->
+  <main id="app"></main>
+
+  <!-- DATA -->
+  <script src="data/products.js"></script>
+
+  <!-- CORE -->
+  <script src="js/utils.js"></script>
+  <script src="js/store.js"></script>
+
+  <!-- MODULES -->
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/admin.js"></script>
+
+  <!-- ROUTER (last) -->
+  <script src="js/router.js"></script>
+
+</body>
+</html>

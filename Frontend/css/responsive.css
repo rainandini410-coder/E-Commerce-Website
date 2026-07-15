@@ -1,0 +1,90 @@
+/* ==============================================
+   responsive.css  —  Mobile & Tablet Breakpoints
+   ============================================== */
+
+/* ---- Tablet (≤ 900px) ---- */
+@media (max-width: 900px) {
+  .checkout-grid { grid-template-columns: 1fr; }
+  .detail-grid   { grid-template-columns: 1fr; }
+}
+
+/* ---- Mobile (≤ 768px) ---- */
+@media (max-width: 768px) {
+
+  /* Topbar */
+  #topbar { padding: 0 14px; gap: 10px; }
+  .topbar-search { display: none; }
+  .topbar-logo { font-size: 18px; }
+
+  /* Hero */
+  .hero { padding: 56px 16px 40px; }
+  .hero-title { font-size: 36px; }
+  .hero-stats { gap: 24px; }
+  .stat-num   { font-size: 22px; }
+
+  /* Section */
+  .section { padding: 40px 16px; }
+
+  /* Product grid */
+  .product-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+  .product-img  { font-size: 48px; }
+
+  /* Detail */
+  .detail-wrap { padding: 80px 16px 40px; }
+  .detail-name { font-size: 24px; }
+  .detail-img-box { font-size: 80px; }
+
+  /* Checkout */
+  .checkout-wrap { padding: 80px 16px 40px; }
+  .checkout-title { font-size: 24px; }
+  .form-row { grid-template-columns: 1fr; }
+
+  /* Orders */
+  .orders-wrap  { padding: 80px 16px 40px; }
+  .orders-title { font-size: 24px; }
+
+  /* Admin layout — stacked */
+  .admin-layout { flex-direction: column; }
+  .admin-sidebar {
+    width: 100%; display: flex;
+    overflow-x: auto; padding: 8px 12px;
+    gap: 4px; border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .admin-sidebar-title { display: none; }
+  .admin-nav-item {
+    white-space: nowrap; flex-shrink: 0;
+    border-left: none;
+    border-bottom: 3px solid transparent;
+    padding: 8px 14px; border-radius: 8px;
+    width: auto;
+  }
+  .admin-nav-item.active {
+    border-left: none;
+    border-bottom-color: var(--accent);
+    background: rgba(201,169,110,0.08);
+  }
+  .admin-content { padding: 20px 16px; }
+
+  /* Cart sidebar */
+  #cart-sidebar { width: 100vw; right: -100vw; }
+
+  /* Modal */
+  .modal { max-width: 100%; }
+
+  /* Footer */
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+
+  /* Table — horizontal scroll */
+  .data-table { overflow-x: auto; }
+  table { min-width: 540px; }
+}
+
+/* ---- Small Mobile (≤ 400px) ---- */
+@media (max-width: 400px) {
+  .product-grid { grid-template-columns: 1fr 1fr; }
+  .hero-btns    { flex-direction: column; }
+  .detail-actions { flex-direction: column; }
+  .btn-add-large  { width: 100%; }
+  .os-btns        { flex-direction: column; }
+}
